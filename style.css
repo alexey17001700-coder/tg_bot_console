@@ -17,6 +17,15 @@
 
 * { box-sizing: border-box; }
 
+/* светлая тема: браузер, скроллбар, выделение, поля ввода */
+html { color-scheme: light; background: #ffffff; }
+::selection { background: rgba(255,209,102,.55); color: #12384a; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f4fbff; }
+::-webkit-scrollbar-thumb { background: #cfe6ee; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #b6d8e4; }
+input, textarea, select, button { color-scheme: light; }
+
 body {
   margin: 0;
   min-height: 100vh;

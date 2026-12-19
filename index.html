@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>◈ TG BOT CONSOLE</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="hud-header">
+  <h1>◈ TG BOT CONSOLE</h1>
+  <p class="sub">браузерный пульт: рассылка + автоответчик</p>
+  <div class="status-row">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">не подключён</span>
+    <span class="bot-name" id="botName"></span>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>🔑 01 / Подключение бота</h2>
+    <div class="row">
+      <input id="tokenInput" type="password" placeholder="Токен от @BotFather (123456:ABC-DEF...)" autocomplete="off" />
+      <button id="connectBtn" class="btn primary">Подключить</button>
+    </div>
+    <p class="hint">Токен хранится только в твоём браузере (localStorage) и уходит только на api.telegram.org. В репозиторий он не пишется.</p>
+  </section>
+
+  <section class="panel">
+    <h2>📢 02 / Массовая рассылка</h2>
+    <textarea id="broadcastText" rows="4" placeholder="Текст сообщения для рассылки..."></textarea>
+    <div class="row">
+      <button id="broadcastBtn" class="btn primary">🚀 Разослать всем</button>
+      <button id="clearRecipientsBtn" class="btn ghost">Очистить список</button>
+    </div>
+    <div class="chips" id="recipientsBox"></div>
+    <p class="hint">Получатели собираются автоматически из тех, кто писал боту. Можно удалить лишних крестиком.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🤖 03 / Автоответчик</h2>
+    <label class="switch">
+      <input type="checkbox" id="autoReplyToggle" />
+      <span>Отвечать на входящие сообщения</span>
+    </label>
+    <label class="lbl">Ответ по умолчанию (если правило не найдено)</label>
+    <input id="fallbackInput" type="text" placeholder="Привет! Я бот-автоответчик." />
+    <label class="lbl">Правила: ключевое слово → ответ</label>
+    <div class="row">
+      <input id="ruleKey" type="text" placeholder="ключевое слово (напр. цена)" />
+      <input id="ruleAnswer" type="text" placeholder="ответ" />
+      <button id="addRuleBtn" class="btn">➕</button>
+    </div>
+    <div class="rules" id="rulesBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>📡 04 / Живой лог</h2>
+    <div class="log" id="logBox"></div>
+    <button id="clearLogBtn" class="btn ghost">Очистить лог</button>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
